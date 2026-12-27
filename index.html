@@ -540,8 +540,10 @@ footer{background:var(--lagoon);color:var(--on-dark);padding:80px 0 0}
   const seen=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
   const mark=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
   let last=null;
-  const open=()=>{if(seen()||box.classList.contains('show'))return;last=document.activeElement;box.classList.add('show');box.setAttribute('aria-hidden','false');document.getElementById('promo-x').focus();mark()};
+  const open=(force)=>{if((seen()&&force!==true)||box.classList.contains('show'))return;last=document.activeElement;box.classList.add('show');box.setAttribute('aria-hidden','false');document.getElementById('promo-x').focus();mark()};
   const close=()=>{box.classList.remove('show');box.setAttribute('aria-hidden','true');if(last&&last.focus)last.focus()};
+  const fromLink=()=>{if(location.hash==='#offer')open(true)};
+  fromLink();addEventListener('hashchange',fromLink);
   if(!seen()){setTimeout(open,8000);addEventListener('scroll',function s(){if(scrollY>innerHeight*1.2){removeEventListener('scroll',s);open()}},{passive:true})}
   document.getElementById('promo-x').addEventListener('click',close);
   document.getElementById('promo-cta').addEventListener('click',close);
