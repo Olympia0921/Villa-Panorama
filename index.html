@@ -514,6 +514,8 @@ footer{background:var(--lagoon);color:var(--on-dark);padding:80px 0 0}
 .promo-body .big{font-family:var(--serif);font-size:44px;line-height:1.05;color:var(--teal);margin:0}
 .promo-body h2{font-family:var(--serif);font-size:24px;line-height:1.2;margin:6px 0 10px}
 .promo-body p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.promo-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.promo-cta.alt{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
 .promo-cta{display:block;min-height:48px;line-height:48px;border-radius:999px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600}
 .promo-fine{font-size:12.5px!important;margin:12px 0 0!important}
 .promo-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#0B3C49;font-size:22px;cursor:pointer}
@@ -526,9 +528,9 @@ footer{background:var(--lagoon);color:var(--on-dark);padding:80px 0 0}
     <div class="promo-body">
       <p class="big">20% off</p>
       <h2 id="promo-title">Your stay at Villa Panorama</h2>
-      <p>Book direct on our website and save 20% on your nightly rate. The discount is already applied when you check availability.</p>
-      <a class="promo-cta" id="promo-cta" href="https://secure.webrez.com/hotel/2781/?package_id=326805" target="_blank" rel="noopener">See discounted rates</a>
-      <p class="promo-fine">Valid on direct bookings through villapanoramatci.com. The discounted rate shows at checkout on eligible dates.</p>
+      <p>Book direct by emailing reservations@villapanoramatci.com or messaging us on WhatsApp, and we'll apply the discount for you.</p>
+      <div class="promo-btns"><a class="promo-cta" id="promo-cta" href="https://wa.me/16492316607?text=Hi%2C%20I%27d%20like%20to%20book%20Villa%20Panorama%20with%20the%2020%25%20off%20offer." target="_blank" rel="noopener">WhatsApp us</a><a class="promo-cta alt" id="promo-email" href="mailto:reservations@villapanoramatci.com?subject=Villa%20Panorama%20-%2020%25%20off%20booking">Email us</a></div>
+      <p class="promo-fine">Valid on direct bookings on eligible dates. Tell us your dates and number of guests.</p>
     </div>
   </div>
 </div>
@@ -544,6 +546,7 @@ footer{background:var(--lagoon);color:var(--on-dark);padding:80px 0 0}
   document.getElementById('promo-x').addEventListener('click',close);
   document.getElementById('promo-cta').addEventListener('click',close);
   box.addEventListener('click',e=>{if(e.target===box)close()});
+  document.getElementById('promo-email').addEventListener('click',close);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('show'))close()});
 }
 </script>
