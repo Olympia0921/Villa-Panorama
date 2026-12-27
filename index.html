@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Villa Panorama">
 <meta property="og:title" content="Villa Panorama | Luxury Villa Rental in Providenciales, Turks &amp; Caicos">
-<meta property="og:description" content="A private 4-bedroom villa in Turtle Tail with an infinity pool, ocean and lake views. Now booking for the festive season.">
+<meta property="og:description" content="A private 4-bedroom villa in Turtle Tail with an infinity pool, ocean and lake views. Now booking for the festive season and 2027.">
 <meta property="og:url" content="https://villapanoramatci.com/">
 <meta property="og:image" content="https://villapanoramatci.com/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -261,7 +261,7 @@ footer{background:var(--lagoon);color:var(--on-dark);padding:80px 0 0}
     <div class="wrap">
       <div class="hero-row">
         <h1>The whole horizon is yours alone.</h1>
-        <p class="muted">A private four-bedroom luxury villa rental above the turquoise water of Turtle Tail, Providenciales, Turks and Caicos, with its own infinity pool, rooftop terrace and a team on hand. Now booking for the festive season and beyond.</p>
+        <p class="muted">A private four-bedroom luxury villa rental above the turquoise water of Turtle Tail, Providenciales, Turks and Caicos, with its own infinity pool, rooftop terrace and a team on hand. Now booking for the festive season and 2027. Book direct and save 20% on eligible dates.</p>
       </div>
       <div class="panorama hero-slides" style="aspect-ratio:3/2;max-width:860px;min-height:0;margin-left:auto;margin-right:auto" aria-roledescription="carousel" aria-label="Villa views"><img class="slide on" fetchpriority="high" src="images/turquoise-ocean-view-from-villa-panorama.jpg" alt="Turquoise ocean view from Villa Panorama" style="object-position:center 62%"><img class="slide" src="images/sea-and-native-greenery-from-the.jpg" alt="Sea and native greenery from the villa" loading="lazy" style="object-position:center 58%"><img class="slide" src="images/lake-view-from-the-villa-terrace.jpg" alt="Lake view from the villa terrace" loading="lazy" style="object-position:center 55%"><img class="slide" src="images/infinity-pool-with-umbrellas-and-ocean-view.jpg" alt="Infinity pool and sun loungers with ocean views at Villa Panorama" loading="lazy" style="object-position:center center"><img class="slide" src="images/infinity-pool-beside-the-bedroom-terrace.jpg" alt="Infinity pool and teak deck overlooking the lake" loading="lazy" style="object-position:center center"><div class="dots"><button type="button" class="dot on" aria-label="Show photo 1 of 5"></button><button type="button" class="dot" aria-label="Show photo 2 of 5"></button><button type="button" class="dot" aria-label="Show photo 3 of 5"></button><button type="button" class="dot" aria-label="Show photo 4 of 5"></button><button type="button" class="dot" aria-label="Show photo 5 of 5"></button></div></div>
       <div class="coords"><span>Turtle Tail, Grouper Court, Providenciales, Turks &amp; Caicos</span><span>21.77° N, 72.22° W</span></div>
@@ -504,5 +504,49 @@ footer{background:var(--lagoon);color:var(--on-dark);padding:80px 0 0}
     lb.addEventListener('touchend',function(e){ if(sx===null) return; var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50) show(i+(dx<0?1:-1)); sx=null; });
   })();
 </script>
+<!-- 20% direct-booking offer pop-up -->
+<style>
+.promo{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,23,28,.55)}
+.promo.show{display:flex}
+.promo-card{position:relative;max-width:440px;width:100%;background:var(--card);color:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.promo-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.promo-body{padding:22px 24px 24px;text-align:center}
+.promo-body .big{font-family:var(--serif);font-size:44px;line-height:1.05;color:var(--teal);margin:0}
+.promo-body h2{font-family:var(--serif);font-size:24px;line-height:1.2;margin:6px 0 10px}
+.promo-body p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.promo-cta{display:block;min-height:48px;line-height:48px;border-radius:999px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600}
+.promo-fine{font-size:12.5px!important;margin:12px 0 0!important}
+.promo-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#0B3C49;font-size:22px;cursor:pointer}
+@media(max-width:600px){.promo{align-items:flex-end;padding:0}.promo-card{border-radius:14px 14px 0 0;max-width:none}.promo-card img{display:none}.promo-body{padding:22px 18px 20px}.promo-body .big{font-size:36px}}
+</style>
+<div class="promo" id="promo" role="dialog" aria-modal="true" aria-labelledby="promo-title" aria-hidden="true">
+  <div class="promo-card">
+    <button type="button" class="promo-x" id="promo-x" aria-label="Close offer">&times;</button>
+    <img src="images/infinity-pool-at-sunset-hd.jpg" alt="Villa Panorama infinity pool at sunset">
+    <div class="promo-body">
+      <p class="big">20% off</p>
+      <h2 id="promo-title">Your stay at Villa Panorama</h2>
+      <p>Book direct on our website and save 20% on your nightly rate. The discount is already applied when you check availability.</p>
+      <a class="promo-cta" id="promo-cta" href="https://secure.webrez.com/hotel/2781/?package_id=326805" target="_blank" rel="noopener">See discounted rates</a>
+      <p class="promo-fine">Valid on direct bookings through villapanoramatci.com. The discounted rate shows at checkout on eligible dates.</p>
+    </div>
+  </div>
+</div>
+<script>
+{
+  const box=document.getElementById('promo'), KEY='vp-promo-seen';
+  const seen=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
+  const mark=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
+  let last=null;
+  const open=()=>{if(seen()||box.classList.contains('show'))return;last=document.activeElement;box.classList.add('show');box.setAttribute('aria-hidden','false');document.getElementById('promo-x').focus();mark()};
+  const close=()=>{box.classList.remove('show');box.setAttribute('aria-hidden','true');if(last&&last.focus)last.focus()};
+  if(!seen()){setTimeout(open,8000);addEventListener('scroll',function s(){if(scrollY>innerHeight*1.2){removeEventListener('scroll',s);open()}},{passive:true})}
+  document.getElementById('promo-x').addEventListener('click',close);
+  document.getElementById('promo-cta').addEventListener('click',close);
+  box.addEventListener('click',e=>{if(e.target===box)close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('show'))close()});
+}
+</script>
+
 </body>
 </html>
